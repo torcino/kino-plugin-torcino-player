@@ -1,0 +1,116 @@
+{
+  "id": "torcino-player",
+  "name": "Torcino Player",
+  "version": "1.0.0",
+  "apiVersion": 11,
+  "entry": "plugin.js",
+  "description": "Torrent: tus magnets en el Home y a un clic. Pega los enlaces y se reproducen con la app Torcino.",
+  "author": "torcino",
+  "homepage": "https://github.com/torcino/kino-plugin-torcino-player",
+  "hosts": [
+    "image.tmdb.org"
+  ],
+  "capabilities": [
+    "search",
+    "home",
+    "resolve",
+    "externalResolve"
+  ],
+  "categories": [
+    "movies",
+    "series",
+    "utilities"
+  ],
+  "externalResolver": {
+    "package": "com.kino.torcino",
+    "apk": {
+      "url": "https://github.com/torcino/torcino/releases/download/v0.1.1/torcino-0.1.1-universal.apk",
+      "sha256": "b9734aa6172bc3ce713e37260eb6500f6c2ac41e82b2940a47be6a2f7c73b1e3",
+      "label": "Torcino"
+    }
+  },
+  "color": "#5B21B6",
+  "icon": "icon.png",
+  "theme": {
+    "accent": "#7C3AED",
+    "onAccent": "#FFFFFF",
+    "background": "#09090F",
+    "surface": "#13101F",
+    "highlight": "#A78BFA"
+  },
+  "debug": false,
+  "telemetry": true,
+  "settings": [
+    {
+      "key": "magnetsSection",
+      "label": "Tus magnets",
+      "labelEn": "Your magnets",
+      "type": "section",
+      "hint": "Pega un magnet (o solo su hash) por entrada. Cada uno sale en el Home y se reproduce con la app Torcino. Se sincronizan con tu otro aparato.",
+      "hintEn": "Paste one magnet (or just its hash) per entry. Each shows on the Home and plays with the Torcino app. They sync to your other device."
+    },
+    {
+      "key": "magnets",
+      "label": "Magnets",
+      "labelEn": "Magnets",
+      "type": "list",
+      "max": 50,
+      "fields": [
+        {
+          "key": "magnet",
+          "label": "Magnet o hash",
+          "labelEn": "Magnet or hash",
+          "type": "text",
+          "required": true,
+          "hint": "magnet:?xt=urn:btih:… o los 40 caracteres del hash",
+          "hintEn": "magnet:?xt=urn:btih:… or the 40-character hash"
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "labelEn": "Title",
+          "type": "text",
+          "hint": "Opcional: si lo dejas vacío usa el nombre del magnet",
+          "hintEn": "Optional: left blank, the magnet's own name is used"
+        },
+        {
+          "key": "row",
+          "label": "Fila del Home",
+          "labelEn": "Home row",
+          "type": "text",
+          "hint": "Opcional: agrupa magnets en una fila con ese nombre",
+          "hintEn": "Optional: magnets with the same name share a row"
+        },
+        {
+          "key": "file",
+          "label": "Nº de archivo",
+          "labelEn": "File number",
+          "type": "text",
+          "hint": "Opcional: para torrents con varios videos (0, 1, 2…)",
+          "hintEn": "Optional: for torrents with several videos (0, 1, 2…)"
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "label": "Estado",
+      "labelEn": "Status",
+      "type": "status"
+    },
+    {
+      "key": "posters",
+      "label": "Buscar carátulas",
+      "labelEn": "Look up posters",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "clearPosters",
+      "label": "Borrar carátulas guardadas",
+      "labelEn": "Clear saved posters",
+      "type": "action",
+      "confirm": "¿Borrar las carátulas guardadas?",
+      "confirmEn": "Clear the saved posters?"
+    }
+  ]
+}
