@@ -12,7 +12,7 @@ No catalog, no accounts, no network: the plugin only tidies the magnets you add.
 1. Install the plugin: Plugins → **+** → type `torcino/kino-plugin-torcino-player` → accept.
 2. Open its settings (Ajustes → Torcino Player) and press **Agregar** for each magnet. Paste a full `magnet:?xt=urn:btih:…`
    link, or just the info hash (40 hex characters or 32 base32).
-3. Each magnet shows on the Home. Press play: Kino asks to install Torcino the first time, then opens it.
+3. Each magnet shows on the Home, under the genre Kino finds for it (Películas, Series, Otros…): Kino lines every plugin's titles up by genre, so the plugin's own row names appear on its own page. Press play: Kino asks to install Torcino the first time, then opens it.
 
 Each entry has four fields:
 
@@ -20,10 +20,10 @@ Each entry has four fields:
 | --- | --- |
 | **Magnet o hash** | Required. A magnet link or a bare info hash. Quotes, angle brackets and line breaks from copy-paste are fine. |
 | **Título** | Optional. Left blank, the magnet's own name is used, tidied (`The.Matrix.1999.1080p.mkv` → `The Matrix 1999 1080p`). |
-| **Fila del Home** | Optional. Magnets with the same name share a row; the rest go to *Mis magnets*. |
+| **Grupo** | Optional. Magnets with the same name form one group, shown as one row on the plugin's own page (Categorías ▸ Tus plugins); the rest go to *Mis magnets*. If the name is a Kino genre (Películas, Series, Anime, Infantil, Documentales, Deportes, Noticias, Música…) the group sits under that genre on the Home. |
 | **Nº de archivo** | Optional. For a torrent with several videos (a season pack), the number of the file to play: add the same magnet once per file. |
 
-Up to 50 magnets and 20 rows. The list **syncs to your other paired device**, so you can paste on the phone and watch on the TV
+Up to 50 magnets and 20 groups. The list **syncs to your other paired device**, so you can paste on the phone and watch on the TV
 (typing a magnet with a remote is not fun).
 
 You can also paste a magnet straight into Kino's search box to play it without saving it, and search your saved list by title.

@@ -1,7 +1,7 @@
 {
   "id": "torcino-player",
   "name": "Torcino Player",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 11,
   "entry": "plugin.js",
   "description": "Torrent: tus magnets en el Home y a un clic. Pega los enlaces y se reproducen con la app Torcino.",
@@ -75,11 +75,11 @@
         },
         {
           "key": "row",
-          "label": "Fila del Home",
-          "labelEn": "Home row",
+          "label": "Grupo",
+          "labelEn": "Group",
           "type": "text",
-          "hint": "Opcional: agrupa magnets en una fila con ese nombre",
-          "hintEn": "Optional: magnets with the same name share a row"
+          "hint": "Opcional: nombre del grupo (género: Películas, Series…)",
+          "hintEn": "Optional: group name (a genre: Movies, Series…)"
         },
         {
           "key": "file",

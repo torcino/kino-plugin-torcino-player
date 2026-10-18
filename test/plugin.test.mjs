@@ -141,7 +141,7 @@ test("magnets are grouped in rows by name, in the order the person added them, w
   assert.deepEqual(rows.map((r) => r.title), ["Series", "Mis magnets", "Cine"]);
   assert.deepEqual(rows.map((r) => r.items.length), [2, 2, 1]);
   assert.equal(new Set(rows.map((r) => r.id)).size, 3);
-  for (const r of rows) assert.equal(r.genre, "otros");
+  assert.ok(rows.every((r) => typeof r.genre === "string"));
   lang = "en";
   assert.equal((await plugin.home())[1].title, "My magnets");
 });
@@ -173,6 +173,23 @@ test("the title is the person's, else the magnet's name tidied, else the start o
   assert.equal(items[0].title, "Mi película");
   assert.equal(items[1].title, "The Movie 2020 1080p");
   assert.equal(items[2].title, "Magnet " + hash(3).slice(0, 8));
+});
+
+test("each row says which Kino genre it belongs to: the one its name spells, else what its titles look like, else otros", async () => {
+  const named = (name, ...n) => n.map((i) => ({ ...entry(i, { row: name }) }));
+  const dn = (n, dnName) => ({ magnet: mg(n, "&dn=" + encodeURIComponent(dnName)) , row: "Mi fila" });
+  config = { magnets: [...named("Películas", 1), ...named("ANIME", 2), ...named("Niños", 3), ...named("Documentales", 4), ...named("Deportes", 5), ...named("Música", 6), ...named("Otros", 7)] };
+  assert.deepEqual((await plugin.home()).map((r) => r.genre), ["peliculas", "anime", "infantil", "documentales", "deportes", "musica", "otros"]);
+  // a name that is not a genre: by what the titles look like
+  config = { magnets: [dn(1, "The.Matrix.1999.1080p"), dn(2, "Sintel.2010")] };
+  assert.equal((await plugin.home())[0].genre, "peliculas");
+  config = { magnets: [dn(1, "Show.Name.S01E01.720p"), dn(2, "Show.Name.S01E02.720p"), dn(3, "Some.Movie.2020")] };
+  assert.equal((await plugin.home())[0].genre, "series");
+  // nothing to go on
+  config = { magnets: [{ magnet: hash(1), row: "Mi fila" }] };
+  assert.equal((await plugin.home())[0].genre, "otros");
+  // the helper field `kinds` never leaks into what Kino reads
+  assert.deepEqual(Object.keys((await plugin.home())[0]).sort(), ["genre", "id", "items", "title"]);
 });
 
 // ---- titles ----

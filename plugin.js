@@ -365,6 +365,30 @@ async function artFor(entries) {
 
 // ---- home ----
 
+/** What a person calls a Kino genre, by the genre's id. Compared without accents or case. */
+const GENRE_NAMES = {
+  peliculas: ["peliculas", "pelicula", "cine", "movies", "movie", "films", "film"],
+  series: ["series", "serie", "tv", "shows", "show", "television"],
+  anime: ["anime"],
+  infantil: ["infantil", "ninos", "kids", "children", "familia", "family"],
+  documentales: ["documentales", "documental", "documentary", "documentaries", "docs"],
+  deportes: ["deportes", "deporte", "sports", "sport"],
+  noticias: ["noticias", "news"],
+  musica: ["musica", "music", "conciertos", "concerts"],
+  entretenimiento: ["entretenimiento", "entertainment"],
+  otros: ["otros", "other", "others"],
+};
+
+/** The genre of a row: the one its name spells; else series or películas when most of its titles look like that; else otros. */
+function genreOf(name, kinds) {
+  const n = norm(name);
+  for (const id of Object.keys(GENRE_NAMES)) if (GENRE_NAMES[id].includes(n)) return id;
+  const known = kinds.filter(Boolean);
+  if (!known.length) return "otros";
+  const series = known.filter((k) => k === "series").length;
+  return series * 2 > known.length ? "series" : "peliculas";
+}
+
 export async function home() {
   const { entries } = readEntries();
   if (!entries.length) throw kino.error("auth_required", "no magnets in the list", { userMessage: t("empty") });
@@ -377,18 +401,25 @@ export async function home() {
     let row = byName.get(name);
     if (!row) {
       if (rows.length >= MAX_HOME_ROWS) continue;
-      row = { id: "row" + rows.length, title: name, genre: "otros", items: [] };
+      row = { id: "row" + rows.length, title: name, genre: "otros", items: [], kinds: [] };
       byName.set(name, row);
       rows.push(row);
     }
-    if (row.items.length < MAX_ROW_ITEMS) row.items.push(itemOf(e, art.get(e.key)));
+    if (row.items.length < MAX_ROW_ITEMS) {
+      row.items.push(itemOf(e, art.get(e.key)));
+      row.kinds.push(e.guess ? e.guess.kind : null);
+    }
   }
-  return rows;
+  // Kino's Home lines every plugin's rows up by genre (the row's title only shows on the plugin's own page), so each row
+  // says where it belongs: the genre its name spells, else what its titles look like, else "otros".
+  return rows.map(({ kinds, ...row }) => ({ ...row, genre: genreOf(row.title, kinds) }));
 }
 
 // ---- search ----
 
-const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+function norm(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
 
 /** A magnet pasted into the search box plays as it is, saved or not; any other text filters the saved list by title. */
 export async function search(query) {
