@@ -1,7 +1,7 @@
 {
   "id": "torcino-player",
   "name": "Torcino Player",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "apiVersion": 11,
   "entry": "plugin.js",
   "description": "Torrent: tus magnets en el Home y a un clic. Pega los enlaces y se reproducen con la app Torcino.",
@@ -27,6 +27,20 @@
       "url": "https://github.com/torcino/torcino/releases/download/v0.1.1/torcino-0.1.1-universal.apk",
       "sha256": "b9734aa6172bc3ce713e37260eb6500f6c2ac41e82b2940a47be6a2f7c73b1e3",
       "label": "Torcino"
+    },
+    "desktop": {
+      "windows": {
+        "url": "https://github.com/torcino/torcino/releases/download/v0.1.2/torcino-0.1.2-windows.zip",
+        "sha256": "f8450448f979a4bca8b12d8aad4f673a1d95a7368daa6b8419bff3a5081394fa"
+      },
+      "linux": {
+        "url": "https://github.com/torcino/torcino/releases/download/v0.1.2/torcino-0.1.2-linux.zip",
+        "sha256": "a8d71a75a7584a1efc15a1da24dd1f859ce0ca9a40b4b3bc62673cebd77b5e11"
+      },
+      "macos": {
+        "url": "https://github.com/torcino/torcino/releases/download/v0.1.2/torcino-0.1.2-macos.zip",
+        "sha256": "5f92ca78da5d50719e2925359d5f13a2fcfb81709af13a380ab266fe878b6b46"
+      }
     }
   },
   "color": "#5B21B6",
