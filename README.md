@@ -68,4 +68,6 @@ node --test test/plugin.test.mjs     # offline, a stub of the kino object
 node sdk/validate.mjs .              # what Kino would accept
 ```
 
+`sdk/` is the Kino SDK kit at apiVersion 42 (Kino 1.1.0). Developer mode pushes this plugin to a device over adb: `node sdk/dev.mjs push .` (add `--watch` to push on every save). An SDK MCP server for AI assistants is in `sdk/mcp/README.md`.
+
 Not affiliated with Kino or with any torrent site. Torcino Player never offers or searches for content: it plays what you add.
